@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+
+    <!-- CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5542a0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .formulario {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin: 12px 0 6px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #6848b8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #50349a;
+            transform: scale(1.02);
+        }
+
+        #resultado {
+            margin-top: 20px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        #resultado:empty {
+            display: none;
+        }
+
+        footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.8;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Calculadora de IMC</h1>
+
+        <p class="subtitle">
+            Descubra seu Índice de Massa Corporal
+        </p>
+
+        <div class="formulario">
+
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" placeholder="Digite seu nome">
+
+            <label for="sexo">Sexo:</label>
+            <select id="sexo">
+                <option value="">Selecione</option>
+                <option value="masculino">Masculino</option>
+                <option value="feminino">Feminino</option>
+            </select>
+
+            <label for="peso">Peso (kg):</label>
+            <input type="number" id="peso" placeholder="Ex: 70" step="0.1">
+
+            <label for="altura">Altura (m):</label>
+            <input type="number" id="altura" placeholder="Ex: 1.75" step="0.01">
+
+            <button onclick="calcularIMC()">
+                Calcular IMC
+            </button>
+
+        </div>
+
+        <div id="resultado"></div>
+
+        <footer>
+            <p><strong>Aluno:</strong> SEU NOME COMPLETO</p>
+            <p><strong>Série:</strong> SUA SÉRIE</p>
+            <p><strong>Turma:</strong> SUA TURMA</p>
+            <p><strong>Colégio:</strong> NOME DO COLÉGIO</p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function calcularIMC() {
+
+            const nome = document.getElementById("nome").value;
+            const sexo = document.getElementById("sexo").value;
+            const peso = parseFloat(document.getElementById("peso").value);
+            const altura = parseFloat(document.getElementById("altura").value);
+
+            const resultado = document.getElementById("resultado");
+
+            // Verificar os campos
+            if (!nome.trim() || !sexo || isNaN(peso) || isNaN(altura)) {
+                resultado.innerHTML = "Preencha todos os campos corretamente!";
+                resultado.style.background = "#ffe0e0";
+                return;
+            }
+
+            if (peso <= 0 || altura <= 0) {
+                resultado.innerHTML = "Peso e altura devem ser maiores que zero!";
+                resultado.style.background = "#ffe0e0";
+                return;
+            }
+
+            // Calcular IMC
+            const imc = peso / (altura * altura);
+
+            let classificacao = "";
+
+            // Classificação para homens
+            if (sexo === "masculino") {
+
+                if (imc < 18.5) {
+                    classificacao = "Abaixo do peso";
+                } else if (imc < 25) {
+                    classificacao = "Peso normal";
+                } else if (imc < 30) {
+                    classificacao = "Sobrepeso";
+                } else if (imc < 35) {
+                    classificacao = "Obesidade grau I";
+                } else if (imc < 40) {
+                    classificacao = "Obesidade grau II";
+                } else {
+                    classificacao = "Obesidade grau III";
+                }
+
+            }
+
+            // Classificação para mulheres
+            else if (sexo === "feminino") {
+
+                if (imc < 18.5) {
+                    classificacao = "Abaixo do peso";
+                } else if (imc < 25) {
+                    classificacao = "Peso normal";
+                } else if (imc < 30) {
+                    classificacao = "Sobrepeso";
+                } else if (imc < 35) {
+                    classificacao = "Obesidade grau I";
+                } else if (imc < 40) {
+                    classificacao = "Obesidade grau II";
+                } else {
+                    classificacao = "Obesidade grau III";
+                }
+
+            }
+
+            resultado.style.background = "#e9e4ff";
+
+            resultado.innerHTML = `
+                <h3>Resultado do IMC</h3>
+                <p>Olá, <strong>${nome}</strong>!</p>
+                <p>Seu IMC é: <strong>${imc.toFixed(2)}</strong></p>
+                <p>Classificação: <strong>${classificacao}</strong></p>
+                <p>Sexo: ${sexo === "masculino" ? "Masculino" : "Feminino"}</p>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>
